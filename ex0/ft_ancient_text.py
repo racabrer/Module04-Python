@@ -11,6 +11,7 @@ def main() -> None:
         file = open(sys.argv[1])
         content = file.read()
         print("---")
+        print()
         print(content)
         print("---")
         file.close()
