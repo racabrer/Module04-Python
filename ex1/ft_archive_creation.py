@@ -35,7 +35,11 @@ def main() -> None:
     print()
     print(new_content)
     print("---")
-    new_filename = input("Enter new file name (or empty): ")
+    try:
+        new_filename = input("Enter new file name (or empty): ")
+    except EOFError:
+        print()
+        new_filename = ""
     if new_filename == "":
         print("Not saving data.")
         return
