@@ -9,12 +9,14 @@ def main() -> None:
     print(f"Accessing file '{sys.argv[1]}'")
     try:
         file = open(sys.argv[1])
-        content = file.read()
-        print("---")
-        print()
-        print(content)
-        print("---")
-        file.close()
+        try:
+            content = file.read()
+            print("---")
+            print()
+            print(content)
+            print("---")
+        finally:
+            file.close()
         print(f"File '{sys.argv[1]}' closed.")
     except (OSError, UnicodeDecodeError) as e:
         print(f"Error opening file '{sys.argv[1]}': {e}")

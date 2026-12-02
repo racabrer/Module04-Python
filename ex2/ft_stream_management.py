@@ -18,12 +18,14 @@ def main() -> None:
     print(f"Accessing file '{sys.argv[1]}'")
     try:
         file = open(sys.argv[1])
-        content = file.read()
-        print("---")
-        print()
-        print(content)
-        print("---")
-        file.close()
+        try:
+            content = file.read()
+            print("---")
+            print()
+            print(content)
+            print("---")
+        finally:
+            file.close()
         print(f"File '{sys.argv[1]}' closed.")
     except (OSError, UnicodeDecodeError) as e:
         print(f"[STDERR] Error opening file '{sys.argv[1]}': {e}",
@@ -45,10 +47,12 @@ def main() -> None:
     print(f"Saving data to '{new_filename}'")
     try:
         new_file = open(new_filename, "w")
-        new_file.write(new_content)
-        new_file.close()
+        try:
+            new_file.write(new_content)
+        finally:
+            new_file.close()
         print(f"Data saved in file '{new_filename}'.")
-    except OSError as e:
+    except (OSError, UnicodeError) as e:
         print(f"[STDERR] Error opening file '{new_filename}': {e}",
               file=sys.stderr)
         print("Data not saved.")
